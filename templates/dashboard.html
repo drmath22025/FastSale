@@ -1,0 +1,383 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة التحكم - FastSale Online{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0">مرحباً، {{ user.full_name }}</h1>
+                    <p class="text-muted mb-0">إليك نظرة عامة على أعمالك اليوم</p>
+                </div>
+                <div class="text-end">
+                    <small class="text-muted">آخر تحديث: <span id="lastUpdate"></span></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary bg-gradient rounded-3 p-3">
+                                <i class="bi bi-currency-dollar text-white fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <div class="small text-muted">إجمالي المبيعات اليوم</div>
+                            <div class="h4 mb-0" id="todaySales">0 ر.س</div>
+                            <div class="small text-success">
+                                <i class="bi bi-arrow-up"></i> +12.5%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-success bg-gradient rounded-3 p-3">
+                                <i class="bi bi-receipt text-white fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <div class="small text-muted">عدد الفواتير اليوم</div>
+                            <div class="h4 mb-0" id="todayInvoices">0</div>
+                            <div class="small text-success">
+                                <i class="bi bi-arrow-up"></i> +8.2%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-warning bg-gradient rounded-3 p-3">
+                                <i class="bi bi-box-seam text-white fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <div class="small text-muted">إجمالي المنتجات</div>
+                            <div class="h4 mb-0" id="totalProducts">0</div>
+                            <div class="small text-info">
+                                <i class="bi bi-info-circle"></i> نشط
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-info bg-gradient rounded-3 p-3">
+                                <i class="bi bi-people text-white fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <div class="small text-muted">إجمالي العملاء</div>
+                            <div class="h4 mb-0" id="totalCustomers">0</div>
+                            <div class="small text-primary">
+                                <i class="bi bi-person-plus"></i> +3 جديد
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts and Recent Activity -->
+    <div class="row g-3 mb-4">
+        <!-- Sales Chart -->
+        <div class="col-xl-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 pb-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">مبيعات الأسبوع</h5>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                آخر 7 أيام
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">آخر 7 أيام</a></li>
+                                <li><a class="dropdown-item" href="#">آخر 30 يوم</a></li>
+                                <li><a class="dropdown-item" href="#">آخر 3 أشهر</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="salesChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="col-xl-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 pb-0">
+                    <h5 class="card-title mb-0">إجراءات سريعة</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/sales/new" class="btn btn-primary">
+                            <i class="bi bi-plus-circle me-2"></i>
+                            فاتورة جديدة
+                        </a>
+                        <a href="/products/add" class="btn btn-success">
+                            <i class="bi bi-box-seam me-2"></i>
+                            إضافة منتج
+                        </a>
+                        <a href="/customers/add" class="btn btn-info">
+                            <i class="bi bi-person-plus me-2"></i>
+                            إضافة عميل
+                        </a>
+                        <a href="/reports/sales" class="btn btn-warning">
+                            <i class="bi bi-bar-chart me-2"></i>
+                            تقارير المبيعات
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions and Low Stock -->
+    <div class="row g-3">
+        <!-- Recent Transactions -->
+        <div class="col-xl-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-transparent border-0 pb-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">آخر المعاملات</h5>
+                        <a href="/sales" class="btn btn-sm btn-outline-primary">عرض الكل</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>رقم الفاتورة</th>
+                                    <th>العميل</th>
+                                    <th>المبلغ</th>
+                                    <th>التاريخ</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactions">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                        لا توجد معاملات حديثة
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Low Stock Alert -->
+        <div class="col-xl-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-transparent border-0 pb-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">تنبيهات المخزون</h5>
+                        <span class="badge bg-warning" id="lowStockCount">0</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="lowStockItems">
+                        <div class="text-center text-muted py-4">
+                            <i class="bi bi-check-circle fs-1 d-block mb-2 text-success"></i>
+                            <p class="mb-0">جميع المنتجات متوفرة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Update last update time
+    updateLastUpdateTime();
+    setInterval(updateLastUpdateTime, 60000); // Update every minute
+
+    // Initialize sales chart
+    initializeSalesChart();
+
+    // Load dashboard data
+    loadDashboardData();
+
+    function updateLastUpdateTime() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('ar-SA', {
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+        document.getElementById('lastUpdate').textContent = timeString;
+    }
+
+    function initializeSalesChart() {
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        
+        // Sample data - replace with real data from API
+        const salesData = {
+            labels: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
+            datasets: [{
+                label: 'المبيعات (ر.س)',
+                data: [1200, 1900, 3000, 5000, 2000, 3000, 4500],
+                borderColor: 'rgb(13, 110, 253)',
+                backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        };
+
+        new Chart(ctx, {
+            type: 'line',
+            data: salesData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString('ar-SA') + ' ر.س';
+                            }
+                        }
+                    }
+                },
+                elements: {
+                    point: {
+                        radius: 4,
+                        hoverRadius: 6
+                    }
+                }
+            }
+        });
+    }
+
+    function loadDashboardData() {
+        // Simulate loading data - replace with actual API calls
+        setTimeout(() => {
+            // Update statistics
+            document.getElementById('todaySales').textContent = '15,750 ر.س';
+            document.getElementById('todayInvoices').textContent = '23';
+            document.getElementById('totalProducts').textContent = '156';
+            document.getElementById('totalCustomers').textContent = '89';
+
+            // Load recent transactions
+            loadRecentTransactions();
+
+            // Load low stock items
+            loadLowStockItems();
+        }, 1000);
+    }
+
+    function loadRecentTransactions() {
+        const tbody = document.getElementById('recentTransactions');
+        
+        // Sample data - replace with real data
+        const transactions = [
+            { id: 'INV-001', customer: 'أحمد محمد', amount: 1250, date: '2024-01-15', status: 'مدفوعة' },
+            { id: 'INV-002', customer: 'فاطمة علي', amount: 890, date: '2024-01-15', status: 'معلقة' },
+            { id: 'INV-003', customer: 'محمد سالم', amount: 2100, date: '2024-01-14', status: 'مدفوعة' }
+        ];
+
+        if (transactions.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                        لا توجد معاملات حديثة
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = transactions.map(transaction => `
+            <tr>
+                <td><strong>${transaction.id}</strong></td>
+                <td>${transaction.customer}</td>
+                <td>${transaction.amount.toLocaleString('ar-SA')} ر.س</td>
+                <td>${new Date(transaction.date).toLocaleDateString('ar-SA')}</td>
+                <td>
+                    <span class="badge ${transaction.status === 'مدفوعة' ? 'bg-success' : 'bg-warning'}">
+                        ${transaction.status}
+                    </span>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function loadLowStockItems() {
+        const container = document.getElementById('lowStockItems');
+        const countBadge = document.getElementById('lowStockCount');
+        
+        // Sample data - replace with real data
+        const lowStockItems = [
+            { name: 'لابتوب Dell', stock: 2, minStock: 5 },
+            { name: 'ماوس لاسلكي', stock: 1, minStock: 10 }
+        ];
+
+        countBadge.textContent = lowStockItems.length;
+
+        if (lowStockItems.length === 0) {
+            container.innerHTML = `
+                <div class="text-center text-muted py-4">
+                    <i class="bi bi-check-circle fs-1 d-block mb-2 text-success"></i>
+                    <p class="mb-0">جميع المنتجات متوفرة</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = lowStockItems.map(item => `
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                <div>
+                    <div class="fw-medium">${item.name}</div>
+                    <small class="text-muted">متبقي: ${item.stock} من ${item.minStock}</small>
+                </div>
+                <span class="badge bg-warning">قليل</span>
+            </div>
+        `).join('');
+    }
+});
+</script>
+{% endblock %}

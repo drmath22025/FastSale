@@ -1,0 +1,50 @@
+{
+  "name": "FastSale Online",
+  "description": "نظام إدارة المبيعات والمخازن الشامل",
+  "repository": "https://github.com/your-username/FastSaleOnLine",
+  "logo": "https://via.placeholder.com/200x200.png?text=FastSale",
+  "keywords": ["fastapi", "sales", "inventory", "arabic", "supabase"],
+  "stack": "heroku-22",
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "env": {
+    "SECRET_KEY": {
+      "description": "مفتاح التشفير السري للتطبيق",
+      "generator": "secret"
+    },
+    "SUPABASE_URL": {
+      "description": "رابط مشروع Supabase",
+      "required": false
+    },
+    "SUPABASE_KEY": {
+      "description": "مفتاح API لـ Supabase",
+      "required": false
+    },
+    "ALGORITHM": {
+      "description": "خوارزمية التشفير",
+      "value": "HS256"
+    },
+    "ACCESS_TOKEN_EXPIRE_MINUTES": {
+      "description": "مدة انتهاء صلاحية الرمز المميز بالدقائق",
+      "value": "30"
+    },
+    "APP_NAME": {
+      "description": "اسم التطبيق",
+      "value": "FastSale Online"
+    },
+    "DEBUG": {
+      "description": "وضع التطوير",
+      "value": "False"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  },
+  "addons": []
+}

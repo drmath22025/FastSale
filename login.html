@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - FastSale Online</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="static/css/style.css" rel="stylesheet">
+</head>
+<body class="auth-main">
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <!-- Left Side - Form -->
+            <div class="col-lg-6 d-flex align-items-center">
+                <div class="w-100 px-4 px-lg-5">
+                    <div class="auth-form-container">
+                        <!-- Logo -->
+                        <div class="text-center mb-4">
+                            <div class="auth-logo">
+                                <i class="bi bi-shop text-primary" style="font-size: 3rem;"></i>
+                            </div>
+                            <h2 class="mt-3 text-dark">FastSale Online</h2>
+                            <p class="text-muted">نظام إدارة المبيعات والمخازن</p>
+                        </div>
+
+                        <!-- Login Form -->
+                        <div class="card border-0 shadow-lg">
+                            <div class="card-body p-4 p-lg-5">
+                                <h3 class="card-title text-center mb-4">تسجيل الدخول</h3>
+                                
+                                <!-- Alert Messages -->
+                                <div id="alertContainer"></div>
+                                
+                                <form id="loginForm" class="needs-validation" novalidate>
+                                    <div class="mb-3">
+                                        <label for="username" class="form-label">اسم المستخدم</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-person"></i>
+                                            </span>
+                                            <input type="text" class="form-control" id="username" name="username" 
+                                                   placeholder="أدخل اسم المستخدم" required>
+                                            <div class="invalid-feedback">
+                                                يرجى إدخال اسم المستخدم
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">كلمة المرور</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-lock"></i>
+                                            </span>
+                                            <input type="password" class="form-control" id="password" name="password" 
+                                                   placeholder="أدخل كلمة المرور" required>
+                                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <div class="invalid-feedback">
+                                                يرجى إدخال كلمة المرور
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                                        <label class="form-check-label" for="rememberMe">
+                                            تذكرني
+                                        </label>
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="bi bi-box-arrow-in-right me-2"></i>
+                                            تسجيل الدخول
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <div class="divider my-4">
+                                    <span class="divider-text">أو</span>
+                                </div>
+
+                                <div class="text-center">
+                                    <p class="mb-0">ليس لديك حساب؟ 
+                                        <a href="register.html" class="text-primary text-decoration-none fw-medium">
+                                            إنشاء حساب جديد
+                                        </a>
+                                    </p>
+                                </div>
+
+                                <!-- Demo Credentials -->
+                                <div class="alert alert-info mt-4" role="alert">
+                                    <h6 class="alert-heading">
+                                        <i class="bi bi-info-circle me-2"></i>
+                                        للتجربة
+                                    </h6>
+                                    <p class="mb-1"><strong>اسم المستخدم:</strong> admin</p>
+                                    <p class="mb-0"><strong>كلمة المرور:</strong> admin</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Image/Info -->
+            <div class="col-lg-6 d-none d-lg-flex align-items-center justify-content-center bg-primary">
+                <div class="text-center text-white p-5">
+                    <i class="bi bi-graph-up display-1 mb-4"></i>
+                    <h2 class="mb-4">مرحباً بك مرة أخرى!</h2>
+                    <p class="lead">
+                        ادخل إلى لوحة التحكم وتابع إدارة أعمالك بكفاءة عالية
+                    </p>
+                    <div class="row mt-5">
+                        <div class="col-4">
+                            <i class="bi bi-speedometer2 fs-1 mb-2"></i>
+                            <p class="small">أداء سريع</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="bi bi-shield-check fs-1 mb-2"></i>
+                            <p class="small">آمن ومحمي</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="bi bi-phone fs-1 mb-2"></i>
+                            <p class="small">متجاوب</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="static/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const alertContainer = document.getElementById('alertContainer');
+
+            // Toggle password visibility
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                const icon = this.querySelector('i');
+                icon.classList.toggle('bi-eye');
+                icon.classList.toggle('bi-eye-slash');
+            });
+
+            // Handle form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!this.checkValidity()) {
+                    e.stopPropagation();
+                    this.classList.add('was-validated');
+                    return;
+                }
+
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                // Demo login validation
+                if (username === 'admin' && password === 'admin') {
+                    // Store login state
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('username', username);
+                    localStorage.setItem('loginTime', new Date().toISOString());
+                    
+                    // Show success message
+                    showAlert('تم تسجيل الدخول بنجاح! جاري التحويل...', 'success');
+                    
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    showAlert('اسم المستخدم أو كلمة المرور غير صحيحة. للتجربة استخدم: admin / admin', 'danger');
+                }
+            });
+
+            function showAlert(message, type) {
+                alertContainer.innerHTML = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

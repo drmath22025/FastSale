@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - FastSale Online</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="static/css/style.css" rel="stylesheet">
+</head>
+<body class="auth-main">
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <!-- Left Side - Form -->
+            <div class="col-lg-6 d-flex align-items-center">
+                <div class="w-100 px-4 px-lg-5">
+                    <div class="auth-form-container">
+                        <!-- Logo -->
+                        <div class="text-center mb-4">
+                            <div class="auth-logo">
+                                <i class="bi bi-shop text-primary" style="font-size: 3rem;"></i>
+                            </div>
+                            <h2 class="mt-3 text-dark">FastSale Online</h2>
+                            <p class="text-muted">نظام إدارة المبيعات والمخازن</p>
+                        </div>
+
+                        <!-- Register Form -->
+                        <div class="card border-0 shadow-lg">
+                            <div class="card-body p-4 p-lg-5">
+                                <h3 class="card-title text-center mb-4">إنشاء حساب جديد</h3>
+                                
+                                <!-- Alert Messages -->
+                                <div id="alertContainer"></div>
+                                
+                                <form id="registerForm" class="needs-validation" novalidate>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="fullName" class="form-label">الاسم الكامل</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="bi bi-person"></i>
+                                                </span>
+                                                <input type="text" class="form-control" id="fullName" name="fullName" 
+                                                       placeholder="أدخل الاسم الكامل" required>
+                                                <div class="invalid-feedback">
+                                                    يرجى إدخال الاسم الكامل
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label for="username" class="form-label">اسم المستخدم</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="bi bi-at"></i>
+                                                </span>
+                                                <input type="text" class="form-control" id="username" name="username" 
+                                                       placeholder="أدخل اسم المستخدم" required>
+                                                <div class="invalid-feedback">
+                                                    يرجى إدخال اسم المستخدم
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">البريد الإلكتروني</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-envelope"></i>
+                                            </span>
+                                            <input type="email" class="form-control" id="email" name="email" 
+                                                   placeholder="أدخل البريد الإلكتروني" required>
+                                            <div class="invalid-feedback">
+                                                يرجى إدخال بريد إلكتروني صحيح
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">كلمة المرور</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-lock"></i>
+                                            </span>
+                                            <input type="password" class="form-control" id="password" name="password" 
+                                                   placeholder="أدخل كلمة المرور" required minlength="6">
+                                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <div class="invalid-feedback">
+                                                كلمة المرور يجب أن تكون 6 أحرف على الأقل
+                                            </div>
+                                        </div>
+                                        <div class="password-strength mt-2">
+                                            <div class="progress" style="height: 4px;">
+                                                <div class="progress-bar" id="passwordStrength" role="progressbar" style="width: 0%"></div>
+                                            </div>
+                                            <small class="text-muted" id="passwordStrengthText">قوة كلمة المرور</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="confirmPassword" class="form-label">تأكيد كلمة المرور</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-lock-fill"></i>
+                                            </span>
+                                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" 
+                                                   placeholder="أعد إدخال كلمة المرور" required>
+                                            <div class="invalid-feedback">
+                                                كلمات المرور غير متطابقة
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                                        <label class="form-check-label" for="agreeTerms">
+                                            أوافق على <a href="#" class="text-primary">الشروط والأحكام</a>
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            يجب الموافقة على الشروط والأحكام
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="bi bi-person-plus me-2"></i>
+                                            إنشاء الحساب
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <div class="divider my-4">
+                                    <span class="divider-text">أو</span>
+                                </div>
+
+                                <div class="text-center">
+                                    <p class="mb-0">لديك حساب بالفعل؟ 
+                                        <a href="login.html" class="text-primary text-decoration-none fw-medium">
+                                            تسجيل الدخول
+                                        </a>
+                                    </p>
+                                </div>
+
+                                <!-- Demo Note -->
+                                <div class="alert alert-warning mt-4" role="alert">
+                                    <h6 class="alert-heading">
+                                        <i class="bi bi-exclamation-triangle me-2"></i>
+                                        ملاحظة
+                                    </h6>
+                                    <p class="mb-0">هذا عرض توضيحي. للدخول استخدم: admin / admin</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Image/Info -->
+            <div class="col-lg-6 d-none d-lg-flex align-items-center justify-content-center bg-success">
+                <div class="text-center text-white p-5">
+                    <i class="bi bi-rocket-takeoff display-1 mb-4"></i>
+                    <h2 class="mb-4">ابدأ رحلتك معنا!</h2>
+                    <p class="lead">
+                        انضم إلى آلاف التجار الذين يستخدمون FastSale لإدارة أعمالهم بنجاح
+                    </p>
+                    <div class="row mt-5">
+                        <div class="col-4">
+                            <i class="bi bi-lightning fs-1 mb-2"></i>
+                            <p class="small">سهل الاستخدام</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="bi bi-graph-up-arrow fs-1 mb-2"></i>
+                            <p class="small">زيادة الأرباح</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="bi bi-headset fs-1 mb-2"></i>
+                            <p class="small">دعم 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="static/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.getElementById('registerForm');
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const alertContainer = document.getElementById('alertContainer');
+            const passwordStrength = document.getElementById('passwordStrength');
+            const passwordStrengthText = document.getElementById('passwordStrengthText');
+
+            // Toggle password visibility
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                const icon = this.querySelector('i');
+                icon.classList.toggle('bi-eye');
+                icon.classList.toggle('bi-eye-slash');
+            });
+
+            // Password strength checker
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                let strength = 0;
+                let strengthText = '';
+                let strengthClass = '';
+
+                if (password.length >= 6) strength += 25;
+                if (password.match(/[a-z]/)) strength += 25;
+                if (password.match(/[A-Z]/)) strength += 25;
+                if (password.match(/[0-9]/)) strength += 25;
+
+                if (strength < 50) {
+                    strengthText = 'ضعيفة';
+                    strengthClass = 'bg-danger';
+                } else if (strength < 75) {
+                    strengthText = 'متوسطة';
+                    strengthClass = 'bg-warning';
+                } else {
+                    strengthText = 'قوية';
+                    strengthClass = 'bg-success';
+                }
+
+                passwordStrength.style.width = strength + '%';
+                passwordStrength.className = 'progress-bar ' + strengthClass;
+                passwordStrengthText.textContent = 'قوة كلمة المرور: ' + strengthText;
+            });
+
+            // Confirm password validation
+            confirmPasswordInput.addEventListener('input', function() {
+                if (this.value !== passwordInput.value) {
+                    this.setCustomValidity('كلمات المرور غير متطابقة');
+                } else {
+                    this.setCustomValidity('');
+                }
+            });
+
+            // Handle form submission
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!this.checkValidity()) {
+                    e.stopPropagation();
+                    this.classList.add('was-validated');
+                    return;
+                }
+
+                // Demo registration
+                showAlert('في الوضع التجريبي - للدخول استخدم admin / admin', 'info');
+                
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            });
+
+            function showAlert(message, type) {
+                alertContainer.innerHTML = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
